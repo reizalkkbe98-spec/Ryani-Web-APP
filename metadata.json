@@ -1,0 +1,8 @@
+{
+  "name": "RYANI — Manajemen Inventori & Kasir Butik",
+  "description": "Sistem manajemen inventori gudang, distribusi mitra, event bazar, laporan penjualan, dan kasir terpadu untuk butik fashion RYANI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

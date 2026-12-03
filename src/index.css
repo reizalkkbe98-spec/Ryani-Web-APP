@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #FAF8F5;
+  --color-alabaster: #FFFCF7;
+  --color-surface: #FFFFFF;
+  --color-border-hairline: #E6E0D6;
+  --color-charcoal: #1C1917;
+  --color-muted: #6B6560;
+  --color-bronze: #B08D57;
+  --color-bronze-dark: #937343;
+  --color-bronze-soft: #F5EFE6;
+  --color-rosewood: #9F5A62;
+  --color-rosewood-soft: #FDF4F4;
+  --color-rosewood-border: #EBCFD1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Luxury Soft Alabaster Card Surface */
+.ryani-surface {
+  background-color: rgba(255, 252, 247, 0.94);
+  border-color: #E6E0D6;
+  box-shadow: 0 1px 10px rgba(28, 25, 23, 0.03);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6CFC5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B08D57;
+}
+
+/* Print Management */
+.print-only-container {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    width: 100%;
+  }
+
+  /* Thermal 58mm */
+  body[data-print-mode="thermal-58"] .print-receipt-box {
+    width: 54mm;
+    max-width: 54mm;
+    margin: 0 auto;
+    font-size: 9.5px;
+    line-height: 1.35;
+    color: #000000;
+    position: relative;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Thermal 80mm */
+  body[data-print-mode="thermal-80"] .print-receipt-box {
+    width: 74mm;
+    max-width: 74mm;
+    margin: 0 auto;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #000000;
+    position: relative;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* A4 PDF Report */
+  body[data-print-mode="a4"] .print-report-box {
+    width: 100%;
+    color: #1C1917;
+    font-size: 11px;
+    line-height: 1.45;
+    position: relative;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body[data-print-mode="a4"] .print-report-box .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  body[data-print-mode="a4"] .print-report-box table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 9px !important;
+  }
+
+  body[data-print-mode="a4"] .print-report-box th,
+  body[data-print-mode="a4"] .print-report-box td {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+
+  .print-watermark-a4 {
+    position: fixed !important;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
